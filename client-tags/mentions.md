@@ -116,10 +116,10 @@ A message without any mentions attached, even though it contains `bob`:
 
     C: @+draft/mentions PRIVMSG #channel :i was talking to bob earlier
 
-`14-19` covers bytes in the message body, which is
-`<0x01>ACTION pokes alice<0x01>`:
+`13-18` covers bytes in the message body. Counted in code points, it would be
+`11-16`, because the apostrophe (U+2019) is three bytes:
 
-    C: @+draft/mentions=14-19:alice PRIVMSG #channel :<0x01>ACTION pokes alice<0x01>
+    C: @+draft/mentions=13-18:alice PRIVMSG #channel :isn’t sure alice saw this
 
 For a multiline batch, offsets are into the combined message value, `i made way
 too much curry again\n@alice want some?`:
