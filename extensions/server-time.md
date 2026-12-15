@@ -38,7 +38,7 @@ Precision of the time is one millisecond.
 
 If the `time` is presented in a message received from a server, a client SHOULD treat the message as having occurred at the given time instead of its current time.
 
-Servers MAY include the timestamp in messages when they see fit but MUST NOT do so before acknowledging the client capability using `CAP ACK`.
+Servers MAY include the timestamp in messages when they see fit but MUST NOT do so until after sending the `CAP ACK` message that acknowledges the client's request for the `server-time` capability.
 Clients MAY choose to simplify parsing by accepting timestamps at any point in the connection (e.g. even before `CAP REQ`).
 
 Servers offering this capability for all messages SHOULD also offer the `echo-message` capability to allow clients to keep a consistent chronology of events.
@@ -63,3 +63,5 @@ John joined #chan during the leap second of June 2012 (notice the :60)
 ## Errata
 
 Previous versions of the specification didn't recommend `echo-message`
+
+Previous versions of this specification left it ambiguous whether the time tag could appear simultaneously with the `CAP ACK` message acknowledging the client’s request for `server-time`. It now explicitly limits the tag to messages sent after that `CAP ACK`.
