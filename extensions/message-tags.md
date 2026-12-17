@@ -94,17 +94,17 @@ But there is also a generic capability for negotiating tag usage.
 
 ### `message-tags` capability
 
-The `message-tags` capability allows clients to indicate support for
-receiving any well-formed tag, whether or not it is recognised or used. It also frees servers from having to filter individual message tags for each client response.
+The `message-tags` capability is a guarantee that an implementation supports the full tag format.
+Clients requesting this capability indicate that they are capable of receiving any well-formed tag,
+whether or not it is recognized or used, thereby freeing servers from having to filter individual
+message tags for each client response. Servers advertising this capability indicate that they are
+capable of receiving any well-formed tag from a client, with or without the client-only prefix.
 
-The `message-tags` capability is the only guarantee that an implementation supports the full tag format. Following the robustness principle, implementations of the `message-tags` capability MUST support the full message tag format, including the ability to parse arbitrary tags at any point during the connection. However, implementations SHOULD NOT assume support for all tags when an individual tag capability is negotiated.
+Following the robustness principle, implementations of the `message-tags` capability MUST be capable
+of receiving arbitrary well-formed tags at any point during the connection. However, implementations
+SHOULD NOT assume support for all tags when an individual tag capability is negotiated.
 
 This capability enables the use of client-only tags and the `TAGMSG` command, described below.
-
-Clients requesting this capability indicate that they are capable of parsing all well-formed tags, even if they don't handle them specifically.
-
-Servers advertising this capability indicate that they are capable of parsing
-any tag received from a client, with or without the client-only prefix.
 
 ### Client-only tags
 
