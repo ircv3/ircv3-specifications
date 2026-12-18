@@ -59,7 +59,8 @@ Clients implementing this specification MUST attach the mentions tag to every
 `PRIVMSG` and `NOTICE` they send, including those without any mentions listed.
 
 A message mentions each user whose nickname equals a listed `<nick>` using the
-casemapping in use on the server.
+casemapping in use on the server. Receivers SHOULD treat a repeated nick as a
+single mention.
 
 In a mention, an at sign (`@`) (0x40) and any text following it are reserved for
 future use. Senders MUST NOT include them. Receivers MUST remove them and treat
