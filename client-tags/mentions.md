@@ -73,14 +73,13 @@ Senders MUST NOT send these mentions. Receivers MUST ignore them entirely.
 
 This section is non-normative.
 
-When the tag is present, clients can highlight the nicknames where they appear
-in the message body, and avoid highlighting or notifying for nicknames that are
-not listed.
+A message with no `+draft/mentions` tag present carries no information about
+user intent, and was sent from a client that does not support this
+specification. In these cases, clients can fall back to searching the message
+body for a nick to determine whether a message highlights or notifies it.
 
-A message without the tag does not say who it mentions, and was likely sent from
-a client that does not support this client tag. In this case, clients can fall
-back to searching the message body for the user's nickname, as they did before
-this specification.
+A listed nickname does not have to appear in the message body, so it may be
+useful to also show a hint alongside the message, such as a pill at its start.
 
 `<nick>` is the nickname at the time the message was sent. When evaluating older
 messages, such as from history, clients that know the user's nickname at that
